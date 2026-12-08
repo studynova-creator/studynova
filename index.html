@@ -691,17 +691,50 @@
     <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">Nova Hub: More Tools</h3>
     
 
-    <!-- DIRECT CLEAN LINK TO VERCEL (Never Blocked by Chrome) -->
-    <a href="https://universal-pdf-converter-and-qr-generator.vercel.app/" target="_self" rel="noopener" style="display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(236,72,153,0.15)); border: 1px solid rgba(99,102,241,0.4); padding: 16px 14px; border-radius: 14px; text-decoration: none; color: #fff; margin-bottom: 16px; text-align: left; box-shadow: 0 4px 15px rgba(99,102,241,0.25);">
-      <div style="width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #ec4899); display: flex; align-items: center; justify-content: center; font-size: 24px;">📁</div>
-      <div style="flex: 1;">
-        <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 2px;">All File Converter &amp; QR</div>
-       <div style="font-size: 0.78rem; color: #cbd5e1;">PDF Tools, Images &amp; QR Studio</div>
-        
-      </div>
-      <span style="font-size: 20px; color: #a5b4fc;">➔</span>
-    
+    <!-- DIRECT CLEAN LINK TO VERCEL WITH 5-SECOND TIMER -->
+<a href="javascript:void(0);" onclick="startAppRedirect()" id="vercel-app-btn" style="display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.06); padding: 14px; border-radius: 14px; text-decoration: none; color: #ffffff; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+  <div style="width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); display: flex; align-items: center; justify-content: center; font-size: 22px;">📄</div>
+  <div style="flex: 1; text-align: left;">
+    <div id="btn-main-text" style="font-weight: 800; font-size: 1.05rem; margin-bottom: 2px;">Nova PDF & QR Studio</div>
+    <div id="btn-sub-text" style="font-size: 0.78rem; color: #cbd5e1;">PDF Tools, Images &amp; QR Studio</div>
   </div>
+  <span id="btn-arrow" style="font-size: 20px; color: #a5b4fc;">➔</span>
+</a>
+
 </div>
+</div>
+
+<script>
+function startAppRedirect() {
+  const btn = document.getElementById('vercel-app-btn');
+  const mainText = document.getElementById('btn-main-text');
+  const subText = document.getElementById('btn-sub-text');
+  const arrow = document.getElementById('btn-arrow');
+  const targetUrl = "https://universal-pdf-converter-and-qr-generator.vercel.app/";
+  
+  if (btn.dataset.counting === "true") {
+    window.location.href = targetUrl;
+    return;
+  }
+  btn.dataset.counting = "true";
+  
+  mainText.innerText = "Preparing App...";
+  subText.innerText = "Opening in 3 seconds...";
+  arrow.innerText = "3s";
+
+  // اگر اشتہار کی وجہ سے ٹیب رک بھی جائے، تب بھی 3 سیکنڈ بعد یا واپس آتے ہی کنورٹر کھل جائے گا
+  setTimeout(() => {
+    window.location.href = targetUrl;
+  }, 3000);
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && btn.dataset.counting === "true") {
+      window.location.href = targetUrl;
+    }
+  });
+}
+</script>
 </body>
 </html>
+
+
